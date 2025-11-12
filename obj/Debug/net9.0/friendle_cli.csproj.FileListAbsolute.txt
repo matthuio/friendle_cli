@@ -1,0 +1,14 @@
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.GeneratedMSBuildEditorConfig.editorconfig
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.AssemblyInfoInputs.cache
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.AssemblyInfo.cs
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.csproj.CoreCompileInputs.cache
+C:\C_Sharp_Projects\friendle_cli\bin\Debug\net9.0\friendle_cli.exe
+C:\C_Sharp_Projects\friendle_cli\bin\Debug\net9.0\friendle_cli.deps.json
+C:\C_Sharp_Projects\friendle_cli\bin\Debug\net9.0\friendle_cli.runtimeconfig.json
+C:\C_Sharp_Projects\friendle_cli\bin\Debug\net9.0\friendle_cli.dll
+C:\C_Sharp_Projects\friendle_cli\bin\Debug\net9.0\friendle_cli.pdb
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.dll
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\refint\friendle_cli.dll
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.pdb
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.genruntimeconfig.cache
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\ref\friendle_cli.dll
