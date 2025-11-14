@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("friendle_cli")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9755819b1fc14e455417560e4051f97799f84afb")]
 [assembly: System.Reflection.AssemblyProductAttribute("friendle_cli")]
 [assembly: System.Reflection.AssemblyTitleAttribute("friendle_cli")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -12,3 +12,4 @@ C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\refint\friendle_cli.dll
 C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.pdb
 C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.genruntimeconfig.cache
 C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\ref\friendle_cli.dll
+C:\C_Sharp_Projects\friendle_cli\obj\Debug\net9.0\friendle_cli.sourcelink.json

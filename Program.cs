@@ -16,31 +16,36 @@ public class Program
 
         private List<Header> MainHeaders = Headers;
 
-        public string? Guess { get; set; }
+        // public string? Guess { get; set; }
 
-        public bool IsCorrect()
+        public bool IsCorrect(string Guess)
         {
             if (Guess == soltuion)
                 return true;
 
             return false;
         }
-        public List<GuessHeader> CheckHeaders(Guess SentGuess)
+        public List<Header> CheckHeaders(Word SentGuess)
         {
-            List<GuessHeader> Checks = [];
-            List<GuessHeader> SentHeaders = SentGuess.GuessHeaders;
+            List<Header> Checks = [];
+            List<Header> SentHeaders = SentGuess.WordHeaders;
             foreach (var Header in SentHeaders)
             {
                 foreach (var MainHeader in MainHeaders)
                 {
                     if (MainHeader.GetHeaderValue != null)
                     {
+                        Console.WriteLine("Word is correct");
                         Header.SetColor();
                         Checks.Add(Header);
                     }
                 }
             }
             return Checks;
+        }
+        public string GetWordName()
+        {
+            return soltuion;
         }
     }
 
@@ -54,13 +59,13 @@ public class Program
 
     }
 
-    public class GuessHeader(string HeaderName, string HeaderValue)
+    public class GuessHeader(string HeaderName, JsonElement HeaderValue)
     {
         private bool color { get; set; } = false;
 
         public string HeaderName { get; } = HeaderName;
 
-        public string HeaderValue { get; } = HeaderValue;
+        public JsonElement? HeaderValue { get; } = HeaderValue;
 
 
 
@@ -74,6 +79,8 @@ public class Program
 
     public class Header(string HeaderName, JsonElement HeaderValue)
     {
+        private bool color { get; set; } = false;
+
         private string? HeaderName { get; set; } = HeaderName;
 
         private JsonElement? HeaderValue { get; set; } = HeaderValue;
@@ -97,7 +104,14 @@ public class Program
         {
             return (JsonElement)HeaderValue;
         }
-
+        public void SetColor()
+        {
+            color = !color;
+        }
+        public Boolean GetColor()
+        {
+            return color;
+        }
     }
 
     public class Word()
@@ -127,12 +141,66 @@ public class Program
             {
                 foreach (JsonProperty prop in word.WordHeadersProxy.EnumerateObject())
                 {
-                    word.WordHeaders.Add(new Header(prop.Name,prop.Value));
+                    word.WordHeaders.Add(new Header(prop.Name, prop.Value));
                     Console.WriteLine($"{prop.Name},{prop.Value}");
                 }
             }
         }
         Console.WriteLine(words[0].WordHeaders[1].GetHeaderName());
+        Console.WriteLine(words.Count());
+        Random rand = new Random();
+        int RandomSelection = rand.Next(0, words.Count());
+        Console.WriteLine(RandomSelection);
+        MainWord SoltuionWord = new MainWord(words[RandomSelection].WordName, words[RandomSelection].WordHeaders);
+        Console.WriteLine(SoltuionWord.GetWordName());
+        Console.WriteLine("Please enter a guess");
+        string? UserInput = Console.ReadLine();
+        Word UserGuess = null;
+        foreach (var word in words)
+        {
+            if (UserInput == word.WordName)
+            {
+                UserGuess = word;
+                break;
+            }
+        }
+        if (UserGuess == null)
+        {
+            Console.WriteLine("There is no such words");
+            return;
+        }
+        Console.WriteLine(UserGuess.WordName);
+        if (UserGuess != null)
+        {
+            while (!SoltuionWord.IsCorrect(UserGuess.WordName))
+            {
+                Console.WriteLine("Incorrect");
+                SoltuionWord.CheckHeaders(UserGuess);
+                foreach (var header in UserGuess.WordHeaders)
+                {
+                    Console.WriteLine($"The header {header.GetHeaderName()} is :{header.GetColor()} They are/are not:{header.GetHeaderValue()}");
+                }
+
+                Console.WriteLine("Enter Another Guess");
+                UserInput = Console.ReadLine();
+                foreach (var word in words)
+                {
+                    if (UserInput == word.WordName)
+                    {
+                        UserGuess = word;
+                        break;
+                    }
+                }
+                if (UserGuess == null)
+                {
+                    Console.WriteLine("There is no such word");
+                    return;
+                }
+            }
+
+        }
+        Console.WriteLine("You Won!");
+
 
 
     }
