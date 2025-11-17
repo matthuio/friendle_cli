@@ -1,4 +1,12 @@
 [
-  {"WordName": "Matthew", "WordHeadersProxy":{"Age": 24,"Height":"Tall"}},
-  {"WordName": "Grant","WordHeadersProxy":{"Age": 25,"Height": "Short"}}
+  {"WordName": "Alice", "WordHeadersProxy": {"Age": "30", "Height": "Short", "Hobby": "Reading", "HairColor": "Brown"}},
+  {"WordName": "Brian", "WordHeadersProxy": {"Age": "22", "Height": "Tall", "Hobby": "Gaming", "HairColor": "Black"}},
+  {"WordName": "Clara", "WordHeadersProxy": {"Age": "28", "Height": "Medium", "Hobby": "Cooking", "HairColor": "Blonde"}},
+  {"WordName": "David", "WordHeadersProxy": {"Age": "35", "Height": "Tall", "Hobby": "Hiking", "HairColor": "Red"}},
+  {"WordName": "Ella", "WordHeadersProxy": {"Age": "25", "Height": "Short", "Hobby": "Painting", "HairColor": "Black"}},
+  {"WordName": "Frank", "WordHeadersProxy": {"Age": "40", "Height": "Medium", "Hobby": "Chess", "HairColor": "Grey"}},
+  {"WordName": "Grace", "WordHeadersProxy": {"Age": "29", "Height": "Tall", "Hobby": "Yoga", "HairColor": "Brown"}},
+  {"WordName": "Henry", "WordHeadersProxy": {"Age": "31", "Height": "Short", "Hobby": "Running", "HairColor": "Blonde"}},
+  {"WordName": "Ivy", "WordHeadersProxy": {"Age": "27", "Height": "Medium", "Hobby": "Writing", "HairColor": "Black"}},
+  {"WordName": "Jack", "WordHeadersProxy": {"Age": "33", "Height": "Tall", "Hobby": "Fishing", "HairColor": "Brown"}}
 ]

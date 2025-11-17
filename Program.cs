@@ -33,11 +33,18 @@ public class Program
             {
                 foreach (var MainHeader in MainHeaders)
                 {
-                    if (MainHeader.GetHeaderValue != null)
+                    
+                    if (!MainHeader.GetHeaderValue().Equals(null))
                     {
-                        Console.WriteLine("Word is correct");
-                        Header.SetColor();
-                        Checks.Add(Header);
+                        var mainValue = MainHeader.GetHeaderValue().GetString();
+                        var guessValue = Header.GetHeaderValue().GetString();
+                        Console.WriteLine($"{MainHeader.GetHeaderValue()},{Header.GetHeaderValue()}");
+                        if(mainValue == guessValue)
+                        {
+                            Console.WriteLine("Header is correct");
+                            Header.SetColor();
+                            Checks.Add(Header);
+                        }
                     }
                 }
             }
@@ -146,13 +153,9 @@ public class Program
                 }
             }
         }
-        Console.WriteLine(words[0].WordHeaders[1].GetHeaderName());
-        Console.WriteLine(words.Count());
         Random rand = new Random();
         int RandomSelection = rand.Next(0, words.Count());
-        Console.WriteLine(RandomSelection);
         MainWord SoltuionWord = new MainWord(words[RandomSelection].WordName, words[RandomSelection].WordHeaders);
-        Console.WriteLine(SoltuionWord.GetWordName());
         Console.WriteLine("Please enter a guess");
         string? UserInput = Console.ReadLine();
         Word UserGuess = null;
@@ -166,7 +169,7 @@ public class Program
         }
         if (UserGuess == null)
         {
-            Console.WriteLine("There is no such words");
+            Console.WriteLine("There is no such word");
             return;
         }
         Console.WriteLine(UserGuess.WordName);
@@ -178,7 +181,10 @@ public class Program
                 SoltuionWord.CheckHeaders(UserGuess);
                 foreach (var header in UserGuess.WordHeaders)
                 {
-                    Console.WriteLine($"The header {header.GetHeaderName()} is :{header.GetColor()} They are/are not:{header.GetHeaderValue()}");
+                    bool isCorrect = header.GetColor();
+                    string message = isCorrect? $"You got the {header.GetHeaderName()} Correct! ({header.GetHeaderValue()})": $"You got the {header.GetHeaderName()} Wrong! They are not {header.GetHeaderValue()}";
+                    Console.WriteLine(message);
+                    
                 }
 
                 Console.WriteLine("Enter Another Guess");
